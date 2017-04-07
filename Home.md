@@ -50,8 +50,7 @@ function where(file, t) {
   var destPath, match;
   match = function(p) {
     var ext
-    ext = path.extname(p)
-      .substr(1); // remove leading "."
+    ext = path.extname(p).substr(1); // remove leading "."
     if ((ext === "jpg" || ext === "png" || ext === "svg" || ext === "gif")) {
       ext = "img"
     }
