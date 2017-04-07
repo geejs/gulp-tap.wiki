@@ -47,7 +47,7 @@ var files = ["loongpath/s.scss", "another/js.js", "verylongpath/img.png"]
 gulp.src(files).pipe(tap(where))
 
 function where(file, t) {
-  var destPath, match;
+  var destPath, match
   match = function(p) {
     var ext
     ext = path.extname(p).substr(1); // remove leading "."
@@ -55,7 +55,7 @@ function where(file, t) {
       ext = "img"
     }
     return destinations[ext] || false
-  };
+  }
   destPath = match(file.path)
   if (destPath) {
     return t.through(gulp.dest, [destPath])
