@@ -4,10 +4,10 @@ Tap into the Gulp pipeline and `console.log` the string of what's being passed t
 
 ```js
     const tap = require('gulp-tap')
-    const util = require('gulp-util')
+    const log = require('fancy-log')
 
     .pipe(tap(function (file, t) {
-      util.log(file.contents.toString())
+      log(file.contents.toString())
     }))
 ```
 
@@ -17,7 +17,6 @@ Tap into Gulp pipeline, convert Buffer to string, perform operations on it and r
 
 ```js
     const tap = require('gulp-tap')
-    const util = require('gulp-util')
 
     .pipe(tap(function (file) {
       file.contents = Buffer.from(yourFunction(file.contents.toString()))
